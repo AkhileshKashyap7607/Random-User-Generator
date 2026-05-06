@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Random User Generator</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 50px;
+        }
+        img {
+            border-radius: 50%;
+            margin-top: 10px;
+        }
+        .card {
+            border: 1px solid #ccc;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Random User Generator</h2>
+
+<button onclick="getUser()">Get Random User</button>
+
+<div id="userData" class="card" style="display:none;">
+    <h3 id="name"></h3>
+    <p id="email"></p>
+    <img id="image" width="120">
+</div>
+
+<script>
+function getUser() {
+    fetch("https://randomuser.me/api/")
+        .then(response => response.json())
+        .then(data => {
+            const user = data.results[0];
+
+            // Extract data
+            const name = user.name.first + " " + user.name.last;
+            const email = user.email;
+            const image = user.picture.large;
+
+            // Display data
+            document.getElementById("name").innerText = name;
+            document.getElementById("email").innerText = email;
+            document.getElementById("image").src = image;
+
+            document.getElementById("userData").style.display = "block";
+        })
+        .catch(error => {
+            console.error("Error:", error);
+        });
+}
+</script>
+
+</body>
+</html>
